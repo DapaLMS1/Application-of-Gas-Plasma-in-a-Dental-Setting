@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Application in the Dental Setting - Accordion</title>
+    <!-- Include Tailwind CSS for rapid UI styling -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        // Configure Tailwind to use your specific brand colors
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        brand: {
+                            darkpurple: '#532A8C',
+                            medpurple: '#9D8ABB',
+                            lightpurple: '#C3ACE8',
+                            green: '#7ABF49',
+                            lightgreen: '#96BF78',
+                            gray: '#F2F2F2'
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        /* Custom CSS for smooth height transitions */
+        .accordion-content {
+            display: grid;
+            grid-template-rows: 0fr;
+            transition: grid-template-rows 0.3s ease-out, padding 0.3s ease-out, opacity 0.3s ease-out;
+            opacity: 0;
+            padding-top: 0;
+            padding-bottom: 0;
+        }
+        
+        .accordion-content > div {
+            overflow: hidden;
+        }
+
+        .accordion-item.active .accordion-content {
+            grid-template-rows: 1fr;
+            opacity: 1;
+            padding-top: 1rem;
+            padding-bottom: 1.5rem;
+        }
+
+        .accordion-icon {
+            transition: transform 0.3s ease-out;
+        }
+
+        .accordion-item.active .accordion-icon {
+            transform: rotate(180deg);
+            color: #7ABF49; /* brand-green */
+        }
+    </style>
+</head>
+<body class="bg-brand-gray min-h-screen flex items-center justify-center p-4 md:p-8 font-sans text-gray-700">
+
+    <main class="w-full max-w-4xl bg-white rounded-2xl shadow-xl overflow-hidden border border-brand-lightpurple/30">
+        <!-- Header Section -->
+        <div class="bg-brand-darkpurple text-white p-6 md:p-8">
+            <h1 class="text-2xl md:text-3xl font-bold mb-3">Application in the Dental Setting</h1>
+            <p class="text-brand-gray/90 leading-relaxed text-sm md:text-base">
+                While hospital-grade Central Sterilising Departments (CSDs) use Gas Plasma and PAA for complex theatre equipment, standard dental practices generally do not.
+            </p>
+        </div>
+
+        <!-- Accordion Container -->
+        <div class="p-6 md:p-8" id="accordion-group">
+            
+            <!-- Accordion Item 1 -->
+            <div class="accordion-item border-b border-brand-lightpurple/50 mb-2 last:border-0 last:mb-0">
+                <button class="accordion-header w-full flex justify-between items-center py-4 text-left focus:outline-none group">
+                    <span class="text-lg font-semibold text-brand-darkpurple group-hover:text-brand-medpurple transition-colors duration-200 pr-4">
+                        1. Why Steam Sterilisation (Autoclaving) remains the Gold Standard
+                    </span>
+                    <svg class="accordion-icon w-6 h-6 text-brand-medpurple flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path>
+                    </svg>
+                </button>
+                <div class="accordion-content px-2">
+                    <div>
+                        <p class="mb-4 text-gray-600">Dental practices predominantly use Class B or S vacuum-assisted autoclaves. AS 5369:2023 supports this because:</p>
+                        <ul class="space-y-4">
+                            <li class="flex items-start">
+                                <span class="text-brand-green mr-3 mt-1">&#10004;</span>
+                                <div>
+                                    <strong class="text-brand-darkpurple">Material Compatibility:</strong> The vast majority of dental instruments are made of high-grade, heat-tolerant stainless steel.
+                                </div>
+                            </li>
+                            <li class="flex items-start">
+                                <span class="text-brand-green mr-3 mt-1">&#10004;</span>
+                                <div>
+                                    <strong class="text-brand-darkpurple">Sterile Barrier Systems:</strong> Autoclaving allows for the use of validated packaging (pouches or wrap), which maintains the sterility of the instruments during storage, fulfilling the requirements for long-term sterile stock.
+                                </div>
+                            </li>
+                            <li class="flex items-start">
+                                <span class="text-brand-green mr-3 mt-1">&#10004;</span>
+                                <div>
+                                    <strong class="text-brand-darkpurple">Efficiency:</strong> Dental clinics require rapid, reliable turnover of instruments. Steam sterilisation is faster, more cost-effective, and more robust than low-temperature alternatives.
+                                </div>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Accordion Item 2 -->
+            <div class="accordion-item border-b border-brand-lightpurple/50 mb-2 last:border-0 last:mb-0">
+                <button class="accordion-header w-full flex justify-between items-center py-4 text-left focus:outline-none group">
+                    <span class="text-lg font-semibold text-brand-darkpurple group-hover:text-brand-medpurple transition-colors duration-200 pr-4">
+                        2. Managing Heat-Sensitive Items in Dentistry
+                    </span>
+                    <svg class="accordion-icon w-6 h-6 text-brand-medpurple flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path>
+                    </svg>
+                </button>
+                <div class="accordion-content px-2">
+                    <div>
+                        <p class="mb-4 text-gray-600">If a dental practice acquires a piece of equipment that is heat-sensitive (e.g., specific intra-oral sensors or complex optical equipment):</p>
+                        <ul class="space-y-4">
+                            <li class="flex items-start">
+                                <span class="text-brand-lightgreen mr-3 mt-1">
+                                    <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"></path></svg>
+                                </span>
+                                <div>
+                                    <strong class="text-brand-darkpurple">Hierarchy of Control:</strong> You must always consult the IFU.
+                                </div>
+                            </li>
+                            <li class="flex items-start">
+                                <span class="text-brand-lightgreen mr-3 mt-1">
+                                    <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"></path></svg>
+                                </span>
+                                <div>
+                                    <strong class="text-brand-darkpurple">Preferred Alternative:</strong> The industry standard is to use single-use, pre-sterilised disposable alternatives or barriers (e.g., disposable sleeves or covers) to avoid the need for complex, low-temperature reprocessing.
+                                </div>
+                            </li>
+                            <li class="flex items-start">
+                                <span class="text-brand-lightgreen mr-3 mt-1">
+                                    <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"></path></svg>
+                                </span>
+                                <div>
+                                    <strong class="text-brand-darkpurple">Validation:</strong> If a clinic were to use a small benchtop "low-temp" machine, AS 5369:2023 requires the clinic to conduct formal validation, ongoing monitoring, and document every cycle as part of the digital traceability system.
+                                </div>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </main>
+
+    <!-- JavaScript to handle accordion functionality -->
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const accordionHeaders = document.querySelectorAll('.accordion-header');
+
+            accordionHeaders.forEach(header => {
+                header.addEventListener('click', () => {
+                    const currentItem = header.parentElement;
+                    const isOpen = currentItem.classList.contains('active');
+
+                    // Close all accordion items (optional: remove this loop if you want multiple items open at once)
+                    document.querySelectorAll('.accordion-item').forEach(item => {
+                        item.classList.remove('active');
+                    });
+
+                    // If it wasn't open before, open it now
+                    if (!isOpen) {
+                        currentItem.classList.add('active');
+                    }
+                });
+            });
+        });
+    </script>
+</body>
+</html>
